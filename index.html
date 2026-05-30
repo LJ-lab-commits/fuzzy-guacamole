@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a1a0f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>日省</title>
+</head>
+<body>
+
+<div id="app">
+  <!-- ====== NAV BAR ====== -->
+  <nav id="bottom-nav">
+    <button class="nav-btn" data-view="home">
+      <span class="nav-icon">◎</span>
+      <span>今日</span>
+    </button>
+    <button class="nav-btn nav-btn-primary" data-view="write">
+      <span class="nav-icon">✚</span>
+      <span>记录</span>
+    </button>
+    <button class="nav-btn" data-view="history">
+      <span class="nav-icon">☰</span>
+      <span>全部</span>
+    </button>
+    <button class="nav-btn" data-view="tags">
+      <span class="nav-icon">#</span>
+      <span>标签</span>
+    </button>
+    <button class="nav-btn" data-view="settings">
+      <span class="nav-icon">⚙</span>
+      <span>设置</span>
+    </button>
+  </nav>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main id="main-content">
+
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <header class="view-header">
+        <h1>日省</h1>
+        <p class="subtitle" id="home-date"></p>
+      </header>
+
+      <div class="home-hero" id="hero-quote-card">
+        <div class="hero-label">今日金句</div>
+        <p class="hero-quote" id="hero-quote-text">写下你的第一条反思吧</p>
+        <div class="hero-meta" id="hero-quote-meta"></div>
+      </div>
+
+      <div class="section-label">待回顾</div>
+      <div class="review-list" id="review-list">
+        <div class="empty-state">暂时没有待回顾的反思</div>
+      </div>
+
+      <div class="section-label">快捷操作</div>
+      <div class="quick-actions">
+        <button class="quick-btn" id="btn-quick-write">写反思</button>
+        <button class="quick-btn secondary" id="btn-nothing-day">今日无事</button>
+        <button class="quick-btn secondary" id="btn-weekly-summary">本周总结</button>
+      </div>
+    </section>
+
+    <!-- WRITE -->
+    <section id="view-write" class="view">
+      <header class="view-header">
+        <button class="back-btn" data-view="home">← 返回</button>
+        <h1>记录反思</h1>
+      </header>
+
+      <div class="write-tabs">
+        <button class="tab-btn active" data-tab="free">自由书写</button>
+        <button class="tab-btn" data-tab="template">结构化</button>
+        <button class="tab-btn" data-tab="voice" id="tab-voice">语音</button>
+      </div>
+
+      <!-- Free text -->
+      <div class="write-panel active" id="panel-free">
+        <textarea id="input-free" placeholder="发生了什么？我的反应是什么？哪里可以做得更好？" rows="8"></textarea>
+      </div>
+
+      <!-- Template -->
+      <div class="write-panel" id="panel-template">
+        <div class="template-field">
+          <label>事件</label>
+          <input type="text" id="input-event" placeholder="具体发生了什么？">
+        </div>
+        <div class="template-field">
+          <label>我的反应</label>
+          <textarea id="input-reaction" placeholder="我当时怎么做的？" rows="3"></textarea>
+        </div>
+        <div class="template-field">
+          <label>问题根源</label>
+          <textarea id="input-root" placeholder="为什么会这样？深层原因是什么？" rows="3"></textarea>
+        </div>
+        <div class="template-field">
+          <label>改进方案</label>
+          <textarea id="input-improve" placeholder="下次遇到类似情况，我该怎么做？" rows="3"></textarea>
+        </div>
+      </div>
+
+      <!-- Voice -->
+      <div class="write-panel" id="panel-voice">
+        <button class="voice-btn" id="btn-voice">
+          <span class="voice-icon">🎤</span>
+          <span id="voice-text">点击开始录音</span>
+        </button>
+        <textarea id="input-voice-result" placeholder="语音识别结果会显示在这里..." rows="6" readonly></textarea>
+      </div>
+
+      <div class="write-meta">
+        <div class="tag-picker">
+          <span class="meta-label">标签</span>
+          <div class="tag-chips" id="tag-chips-write"></div>
+          <button class="tag-add-btn" id="btn-add-tag-write">+</button>
+        </div>
+        <button class="save-btn" id="btn-save-reflection">保存并获取 AI 评价</button>
+      </div>
+    </section>
+
+    <!-- DETAIL -->
+    <section id="view-detail" class="view">
+      <header class="view-header">
+        <button class="back-btn" data-view="history">← 返回</button>
+        <h1>反思详情</h1>
+      </header>
+      <div class="detail-content" id="detail-content"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="view-history" class="view">
+      <header class="view-header">
+        <h1>全部反思</h1>
+      </header>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="搜索反思内容...">
+      </div>
+      <div class="filter-chips" id="filter-chips"></div>
+      <div class="reflection-list" id="reflection-list">
+        <div class="empty-state">还没有记录，开始写第一条吧</div>
+      </div>
+    </section>
+
+    <!-- TAGS -->
+    <section id="view-tags" class="view">
+      <header class="view-header">
+        <h1>标签管理</h1>
+      </header>
+      <div class="tag-manager">
+        <div class="tag-add-row">
+          <input type="text" id="input-new-tag" placeholder="新建标签...">
+          <button id="btn-create-tag">添加</button>
+        </div>
+        <div class="tag-list" id="tag-list"></div>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section id="view-summary" class="view">
+      <header class="view-header">
+        <button class="back-btn" data-view="home">← 返回</button>
+        <h1>AI 总结</h1>
+      </header>
+      <div class="summary-content" id="summary-content">
+        <div class="empty-state">点击"本周总结"或"本月总结"生成 AI 深度分析</div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view">
+      <header class="view-header">
+        <h1>设置</h1>
+      </header>
+      <div class="settings-form">
+        <div class="setting-item">
+          <label>DeepSeek API Key</label>
+          <input type="password" id="setting-apikey" placeholder="sk-...">
+          <p class="setting-hint">用于 AI 评价和总结，数据仅存储在你的浏览器中</p>
+        </div>
+        <div class="setting-item">
+          <label>AI 评价语气</label>
+          <select id="setting-tone">
+            <option value="critical" selected>批判性 —— 直接指出逻辑漏洞</option>
+            <option value="neutral">理性客观 —— 结构化分析</option>
+            <option value="supportive">教练式 —— 先肯定再引导</option>
+          </select>
+        </div>
+        <button class="save-btn" id="btn-save-settings">保存设置</button>
+      </div>
+      <div class="settings-info">
+        <p>数据存储在浏览器本地，切换设备无法同步。如需备份，请定期导出。</p>
+        <button class="quick-btn secondary" id="btn-export">导出全部数据 (JSON)</button>
+        <button class="quick-btn secondary" id="btn-import">导入数据</button>
+        <input type="file" id="import-file" accept=".json" style="display:none">
+      </div>
+      <div class="settings-footer">
+        <p>日省 v1.0 · 数据完全由你掌控</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Toast container -->
+<div id="toast"></div>
+
+<!-- Loading overlay -->
+<div id="loading" class="hidden">
+  <div class="loading-spinner"></div>
+  <p id="loading-text">AI 正在分析...</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
